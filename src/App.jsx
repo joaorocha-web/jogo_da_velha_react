@@ -7,8 +7,8 @@ import GameOver from './components/GameOver';
 import { WINNING_COMBINATIONS } from './winning-combinations'; 
 
 const PLAYERS = {
-  'X': 'Player 1',
-  'O': 'Player 2'
+  'X': 'João Victor',
+  'O': 'Beatriz'
 };
 
 const INITIAL_GAME_BOARD = [
@@ -49,7 +49,10 @@ function deriveWinner(gameBoard, players) {
     const thirdSquareSymbol = gameBoard[combination[2].row][combination[2].column];
 
     if(firstSquareSymbol && firstSquareSymbol === secondSquareSymbol && firstSquareSymbol === thirdSquareSymbol) {
-      winner = players[firstSquareSymbol];
+      winner = {
+        name:players[firstSquareSymbol],
+        symbol: firstSquareSymbol
+      };
     }
   }
 
@@ -110,7 +113,7 @@ function App() {
       {(winner || hasDraw) && <GameOver winner={winner ? winner : undefined} onRestart={handleRestart}/>}
       <GameBoard onSelectSquare={handleSelectSquare} board={gameBoard}/>
     </div>
-    <Log turns={gameTurns}/>
+    {/* <Log turns={gameTurns}/> */}
   </main>
 }
 
