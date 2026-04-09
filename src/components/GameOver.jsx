@@ -1,8 +1,9 @@
 export default function GameOver({winner, onRestart}){
     let imageSrc;
-    if(winner.symbol === 'X') {
+   
+    if(winner && winner.symbol === 'X') {
         imageSrc = 'boy-celebrating.png';
-    } else if(winner.symbol === 'O') {
+    } else if(winner && winner.symbol === 'O') {
         imageSrc = 'girl-celebrating.png';
     }
     return <div id="game-over">
