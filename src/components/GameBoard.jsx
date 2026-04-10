@@ -1,16 +1,12 @@
-export default function GameBoard({ onSelectSquare, board }) {
+export default function GameBoard({ onSelectSquare, board, players }) {
     return <ol id="game-board">
         {board.map((row, rowIndex) => 
             <li key={rowIndex}> 
                 <ol>
                     {row.map((playerSymbol, colIndex) =>{
-                        let className;
-
-                        if(playerSymbol === 'X') {
-                            className = 'boy';
-                        }else if(playerSymbol === 'O') {
-                            className = 'girl';
-                        }
+                        
+                        let className = playerSymbol ? players[playerSymbol].avatar.split("-")[0] : ''; 
+                        // pega apenas 'boy' ou 'girl' do nome do arquivo do avatar
 
                         return <li key={colIndex}>
                             <button 
